@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+ETL & Cloud Data Engineering Workshop
+</title>
+
+
+<style>
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Arial,sans-serif;
+}
+
+
+body{
+
+background:#f4f7fb;
+color:#1f2937;
+
+}
+
+
+
+/* Header */
+
+header{
+
+background:
+linear-gradient(135deg,#0f172a,#2563eb);
+
+color:white;
+
+padding:70px 10%;
+
+text-align:center;
+
+}
+
+
+header h1{
+
+font-size:45px;
+margin-bottom:20px;
+
+}
+
+
+header p{
+
+font-size:22px;
+opacity:.9;
+
+}
+
+
+.header-btn{
+
+display:inline-block;
+
+margin-top:30px;
+
+padding:15px 35px;
+
+background:white;
+
+color:#2563eb;
+
+border-radius:30px;
+
+font-weight:bold;
+
+}
+
+
+
+/* Container */
+
+
+.container{
+
+width:90%;
+
+max-width:1200px;
+
+margin:auto;
+
+padding:40px 0;
+
+}
+
+
+
+/* Titles */
+
+
+.section-title{
+
+text-align:center;
+
+font-size:34px;
+
+color:#1d4ed8;
+
+margin:45px 0 25px;
+
+}
+
+
+
+/* Cards */
+
+
+.card{
+
+background:white;
+
+padding:35px;
+
+border-radius:18px;
+
+margin-bottom:30px;
+
+box-shadow:
+
+0 10px 30px rgba(0,0,0,0.08);
+
+border-left:6px solid #2563eb;
+
+}
+
+
+
+.card h2{
+
+color:#2563eb;
+
+margin-bottom:20px;
+
+}
+
+
+
+.card h3{
+
+margin-top:25px;
+
+color:#111827;
+
+}
+
+
+
+ul{
+
+margin-left:25px;
+
+line-height:2;
+
+}
+
+
+
+/* Badge */
+
+
+.badge{
+
+display:inline-block;
+
+background:#dbeafe;
+
+color:#1e40af;
+
+padding:8px 18px;
+
+border-radius:25px;
+
+margin:6px;
+
+font-size:14px;
+
+font-weight:600;
+
+}
+
+
+
+/* Grid */
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+
+
+.box-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:
+
+0 8px 20px rgba(0,0,0,.08);
+
+}
+
+
+
+.box-card h3{
+
+color:#2563eb;
+
+margin-bottom:15px;
+
+}
+
+
+
+/* Highlight */
+
+
+.highlight{
+
+color:#2563eb;
+
+font-weight:bold;
+
+}
+
+
+
+/* Footer */
+
+
+footer{
+
+background:#0f172a;
+
+color:white;
+
+text-align:center;
+
+padding:35px;
+
+margin-top:50px;
+
+}
+
+@media (max-width: 992px){
+
+    header{
+        padding:50px 5%;
+    }
+
+
+    header h1{
+        font-size:36px;
+    }
+
+
+    header p{
+        font-size:18px;
+    }
+
+
+    .container{
+        width:92%;
+    }
+
+
+    .section-title{
+        font-size:30px;
+    }
+
+
+    .card{
+        padding:25px;
+    }
+
+
+    .grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+
+    table{
+
+        font-size:14px;
+
+    }
+
+}
+
+
+
+
+
+/* Mobile Devices */
+
+@media (max-width: 600px){
+
+
+    body{
+
+        overflow-x:hidden;
+
+    }
+
+
+
+    header{
+
+        padding:40px 20px;
+
+    }
+
+
+
+    header h1{
+
+        font-size:28px;
+
+        line-height:1.3;
+
+    }
+
+
+
+    header p{
+
+        font-size:16px;
+
+    }
+
+
+
+    .header-btn{
+
+        padding:12px 25px;
+
+        font-size:14px;
+
+    }
+
+
+
+    .container{
+
+        width:94%;
+
+        padding:25px 0;
+
+    }
+
+
+
+    .section-title{
+
+        font-size:25px;
+
+        margin:30px 0 20px;
+
+    }
+
+
+
+    .card{
+
+        padding:20px;
+
+        border-left-width:4px;
+
+    }
+
+
+
+    .card h2{
+
+        font-size:22px;
+
+    }
+
+
+
+    .card h3{
+
+        font-size:18px;
+
+    }
+
+
+
+    ul{
+
+        margin-left:18px;
+
+        line-height:1.7;
+
+    }
+
+
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+        gap:15px;
+
+    }
+
+
+
+    .box-card{
+
+        padding:20px;
+
+    }
+
+
+
+    .badge{
+
+        font-size:12px;
+
+        padding:7px 12px;
+
+    }
+
+
+
+
+    /* Responsive Table */
+
+    table{
+
+        display:block;
+
+        overflow-x:auto;
+
+        white-space:nowrap;
+
+    }
+
+
+
+    th,td{
+
+        padding:10px !important;
+
+    }
+
+
+
+    .code{
+
+        font-size:13px;
+
+        padding:15px;
+
+        overflow-x:auto;
+
+    }
+
+
+
+    footer{
+
+        padding:25px 15px;
+
+    }
+
+
+
+    footer h2{
+
+        font-size:20px;
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* Small Mobile */
+
+
+@media (max-width:380px){
+
+
+    header h1{
+
+        font-size:24px;
+
+    }
+
+
+    .section-title{
+
+        font-size:22px;
+
+    }
+
+
+    .card{
+
+        padding:15px;
+
+    }
+
+
+    .badge{
+
+        display:block;
+
+        width:max-content;
+
+        margin:8px 0;
+
+    }
+
+
+}
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+
+<h1>
+One Day ETL & Cloud Data Engineering Workshop
+</h1>
+
+
+<p>
+Hands-on Data Engineering Training using Python, Pandas & AWS Cloud
+</p>
+
+
+<div class="header-btn">
+
+6 Hours Practical Workshop
+
+</div>
+
+
+</header>
+
+
+
+
+
+<div class="container">
+
+
+
+
+
+<!-- Workshop Overview -->
+
+
+<h2 class="section-title">
+Workshop Overview
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+ETL + Cloud Data Engineering
+</h2>
+
+
+<p>
+
+This workshop introduces students to the complete data engineering workflow
+starting from raw data collection to cloud storage and analytics.
+
+Students will learn how companies process millions of records using ETL pipelines.
+
+</p>
+
+
+
+<br>
+
+
+<ul>
+
+<li>
+Understand real-world ETL architecture.
+</li>
+
+
+<li>
+Process and clean datasets using Python Pandas.
+</li>
+
+
+<li>
+Transform business data into meaningful insights.
+</li>
+
+
+<li>
+Store data securely using AWS S3 Cloud Storage.
+</li>
+
+
+<li>
+Build an end-to-end mini ETL project.
+</li>
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Trainer Profile -->
+
+
+<h2 class="section-title">
+Trainer Profile
+</h2>
+
+
+
+
+<div class="card">
+<h1>RENUKA DEVI ANANTHAN, B.Tech-IT</h1>
+
+<h2>
+
+Data Engineer | Technical Mentor
+</h2>
+
+
+
+<p>
+
+Industry-focused trainer specializing in
+<strong>
+Data Engineering, Cloud Computing and Analytics.
+</strong>
+
+</p>
+
+
+
+<br>
+
+
+
+<ul>
+
+
+<li>
+Hands-on experience with Python based data processing with 3 Years of Experience.
+</li>
+
+
+<li>
+Practical knowledge in ETL pipeline development.
+</li>
+
+
+<li>
+Experience working with Cloud technologies and data platforms.
+</li>
+
+
+<li>
+Delivered technical training programs for engineering students.
+</li>
+
+
+<li>
+Focused on project-based learning and industry readiness.
+</li>
+
+
+
+</ul>
+
+
+
+<br>
+
+
+<h3>
+Technical Expertise
+</h3>
+
+
+
+<span class="badge">
+Python
+</span>
+
+
+<span class="badge">
+SQL
+</span>
+
+
+<span class="badge">
+Pandas
+</span>
+
+
+<span class="badge">
+AWS
+</span>
+
+
+<span class="badge">
+ETL
+</span>
+
+
+<span class="badge">
+Data Engineering
+</span>
+
+
+<span class="badge">
+Cloud Computing
+</span>
+
+
+<span class="badge">
+Data Analytics
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Audience -->
+
+
+<h2 class="section-title">
+Who Can Attend?
+</h2>
+
+
+
+<div class="grid">
+
+
+<div class="box-card">
+
+
+<h3>
+Engineering Students
+</h3>
+
+
+<p>
+
+Students from CSE, IT, AI&DS,
+ECE and related departments.
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="box-card">
+
+
+<h3>
+Data Enthusiasts
+</h3>
+
+
+<p>
+
+Students interested in Data Analytics,
+Cloud and AI technologies.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="box-card">
+
+
+<h3>
+Fresh Graduates
+</h3>
+
+
+<p>
+
+Beginners looking to start a career
+in Data Engineering.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Prerequisites -->
+
+
+<h2 class="section-title">
+Prerequisites
+</h2>
+
+
+
+<div class="card">
+
+
+<ul>
+
+
+<li>
+Basic Python programming knowledge.
+</li>
+
+
+<li>
+Basic understanding of Excel / CSV files.
+</li>
+
+
+<li>
+Laptop with Python and Jupyter Notebook installed.
+</li>
+
+
+<li>
+Interest in Cloud Computing and Data Technologies.
+</li>
+
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Tools -->
+
+
+<h2 class="section-title">
+Tools & Technologies Covered
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+Technology Stack
+</h2>
+
+
+
+<span class="badge">
+Python
+</span>
+
+
+<span class="badge">
+Jupyter Notebook
+</span>
+
+
+<span class="badge">
+Pandas
+</span>
+
+
+<span class="badge">
+Matplotlib
+</span>
+
+
+<span class="badge">
+AWS S3
+</span>
+
+
+<span class="badge">
+Boto3
+</span>
+
+
+<span class="badge">
+CSV Processing
+</span>
+
+
+<span class="badge">
+ETL Pipeline
+</span>
+
+
+
+</div>
+
+
+
+
+</div>
+
+<!-- Workshop Agenda -->
+
+<h2 class="section-title">
+6 Hours Workshop Agenda
+</h2>
+
+
+<div class="card">
+
+
+<h2>
+Complete Training Schedule
+</h2>
+
+
+<table style="
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+">
+
+
+<tr style="
+background:#2563eb;
+color:white;
+">
+
+<th style="padding:15px;">
+Session
+</th>
+
+<th style="padding:15px;">
+Duration
+</th>
+
+<th style="padding:15px;">
+Topic
+</th>
+
+</tr>
+
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Session 1
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+30 Minutes
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Introduction to ETL & Data Engineering
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Session 2
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+45 Minutes
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Python & Pandas Basics
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Session 3
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+1 Hour
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Data Transformation Techniques
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Session 4
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+45 Minutes
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+AWS S3 Cloud Storage
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Session 5
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+45 Minutes
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Upload Data using Python Boto3
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Session 6
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+1 Hour
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Data Visualization using Matplotlib
+</td>
+
+</tr>
+
+
+<tr>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Mini Project
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+1 Hour
+</td>
+
+<td style="padding:15px;border:1px solid #ddd;">
+Complete ETL Pipeline Project
+</td>
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ETL Architecture -->
+
+
+<h2 class="section-title">
+Real-World ETL Pipeline Architecture
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+Data Flow
+</h2>
+
+
+<div style="
+text-align:center;
+font-size:18px;
+line-height:3;
+font-weight:bold;
+">
+
+
+<div class="badge">
+CSV / Excel Data Source
+</div>
+
+
+<br>
+
+
+⬇
+
+
+<br>
+
+
+<div class="badge">
+Extract Data using Python
+</div>
+
+
+<br>
+
+
+⬇
+
+
+<br>
+
+
+<div class="badge">
+Clean & Transform Data
+</div>
+
+
+<br>
+
+
+⬇
+
+
+<br>
+
+
+<div class="badge">
+Store in AWS S3 Cloud
+</div>
+
+
+<br>
+
+
+⬇
+
+
+<br>
+
+
+<div class="badge">
+Analyze Business Data
+</div>
+
+
+<br>
+
+
+⬇
+
+
+<br>
+
+
+<div class="badge">
+Visualization & Insights
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Session Details -->
+
+
+<h2 class="section-title">
+Detailed Session Content
+</h2>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Session 1 (30 Minutes)
+<br>
+Introduction to ETL
+</h2>
+
+
+
+<h3>
+Topics Covered
+</h3>
+
+
+<ul>
+
+<li>
+What is Data?
+</li>
+
+<li>
+What is Data Engineering?
+</li>
+
+<li>
+Introduction to ETL Process
+</li>
+
+<li>
+Extract - Transform - Load
+</li>
+
+<li>
+Why companies use ETL pipelines?
+</li>
+
+
+</ul>
+
+
+
+<h3>
+Industry Examples
+</h3>
+
+
+<ul>
+
+<li>
+Amazon Order Processing
+</li>
+
+<li>
+Flipkart Sales Analytics
+</li>
+
+<li>
+Swiggy Food Delivery Data
+</li>
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Session 2 (45 Minutes)
+<br>
+Python & Pandas Basics
+</h2>
+
+
+
+<p>
+
+Students will learn how to read,
+inspect and understand real-world datasets.
+
+</p>
+
+
+<h3>
+Data Loading</h3>
+
+
+<div class="code">
+
+
+import pandas as pd
+
+
+<br><br>
+
+
+df = pd.read_csv("sales.csv")
+
+
+<br><br>
+
+
+df.head()
+
+
+<br>
+
+
+df.info()
+
+
+<br>
+
+
+df.describe()
+
+
+<br>
+
+
+df.shape
+
+
+</div>
+
+
+
+<h3>
+Data Cleaning</h3>
+
+
+<div class="code">
+
+
+df.isnull().sum()
+
+
+<br><br>
+
+
+df.drop_duplicates()
+
+
+<br><br>
+
+
+df.fillna(0)
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Session 3 (1 Hour)
+<br>
+Data Transformation
+</h2>
+
+
+<p>
+
+Transforming raw data into meaningful business information.
+
+</p>
+
+
+
+<h3>
+Creating New Columns
+</h3>
+
+
+<div class="code">
+
+
+df["Profit"] = df["Sales"] - df["Cost"]
+
+
+</div>
+
+
+
+
+<h3>
+Filtering Data</h3>
+
+
+<div class="code">
+
+
+df[df["Sales"] > 1000]
+
+
+</div>
+
+
+
+
+<h3>
+Grouping Data</h3>
+
+
+<div class="code">
+
+
+df.groupby("Category")["Sales"].sum()
+
+
+</div>
+
+
+
+
+<h3>
+Sorting Data</h3>
+
+
+<div class="code">
+
+
+df.sort_values("Sales")
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Session 4 (45 Minutes)
+<br>
+AWS S3 Cloud Storage
+</h2>
+
+
+
+<h3>
+Cloud Concepts
+</h3>
+
+
+<ul>
+
+<li>
+What is Cloud Computing?
+</li>
+
+<li>
+Introduction to AWS
+</li>
+
+<li>
+Amazon S3 Overview
+</li>
+
+<li>
+Buckets and Objects
+</li>
+
+<li>
+Storage Classes
+</li>
+
+<li>
+Folder Structure
+</li>
+
+</ul>
+
+
+
+<h3>
+Hands-on Practice
+</h3>
+
+
+<ul>
+
+<li>
+Create AWS S3 Bucket
+</li>
+
+<li>
+Upload sales.csv file
+</li>
+
+<li>
+Download Object
+</li>
+
+<li>
+Delete Object
+</li>
+
+<li>
+Understand Versioning
+</li>
+
+<li>
+Lifecycle Management Explanation
+</li>
+
+
+</ul>
+
+
+
+</div>
+
+<!-- Session 5 -->
+
+
+<div class="card">
+
+
+<h2>
+Session 5 (45 Minutes)
+<br>
+Upload Data using Python & AWS Boto3
+</h2>
+
+
+
+<p>
+
+Students will learn how to connect Python applications
+with AWS Cloud storage and automate data uploads.
+
+</p>
+
+
+
+<h3>
+Install AWS SDK
+</h3>
+
+
+<div class="code">
+
+
+pip install boto3
+
+
+</div>
+
+
+
+
+<h3>
+Python AWS Upload Process
+</h3>
+
+
+
+<div class="code">
+
+
+import boto3
+
+
+<br><br>
+
+
+s3 = boto3.client(
+
+<br>
+&nbsp;&nbsp;"s3",
+
+<br>
+&nbsp;&nbsp;aws_access_key_id="YOUR_ACCESS_KEY",
+
+<br>
+&nbsp;&nbsp;aws_secret_access_key="YOUR_SECRET_KEY"
+
+<br>
+)
+
+
+<br><br>
+
+
+s3.upload_file(
+
+<br>
+&nbsp;&nbsp;"sales.csv",
+
+<br>
+&nbsp;&nbsp;"sales-data-demo",
+
+<br>
+&nbsp;&nbsp;"sales.csv"
+
+<br>
+)
+
+
+<br><br>
+
+
+print("Uploaded Successfully")
+
+
+</div>
+
+
+
+
+
+<h3>
+Concepts Explained
+</h3>
+
+
+<ul>
+
+<li>
+AWS Access Key
+</li>
+
+<li>
+Secret Access Key
+</li>
+
+<li>
+AWS Region
+</li>
+
+<li>
+Bucket Name
+</li>
+
+<li>
+Object Storage
+</li>
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Session 6 -->
+
+
+<div class="card">
+
+
+<h2>
+Session 6 (1 Hour)
+<br>
+Data Visualization using Matplotlib
+</h2>
+
+
+
+<p>
+
+Students will learn how to convert data into meaningful
+visual insights using charts.
+
+</p>
+
+
+
+<h3>
+Import Library
+</h3>
+
+
+<div class="code">
+
+
+import matplotlib.pyplot as plt
+
+
+</div>
+
+
+
+
+
+<h3>
+Line Chart - Sales Trend</h3>
+
+
+<div class="code">
+
+
+plt.plot(df["Sales"])
+
+<br>
+
+plt.show()
+
+
+</div>
+
+
+
+
+
+
+<h3>
+Bar Chart - Category Analysis</h3>
+
+
+<div class="code">
+
+
+plt.bar(
+
+<br>
+df["Category"],
+
+<br>
+df["Sales"]
+
+<br>
+)
+
+
+<br>
+
+plt.show()
+
+
+</div>
+
+
+
+
+
+
+
+<h3>
+Pie Chart - Sales Distribution</h3>
+
+
+<div class="code">
+
+
+df.groupby("Category")
+
+["Sales"]
+
+.sum()
+
+.plot(kind="pie")
+
+
+<br>
+
+plt.show()
+
+
+</div>
+
+
+
+
+
+
+<h3>
+Histogram - Data Distribution
+</h3>
+
+
+<div class="code">
+
+
+plt.hist(df["Sales"])
+
+
+<br>
+
+plt.show()
+
+
+</div>
+
+
+
+
+
+
+<h3>
+Scatter Plot - Sales vs Profit
+</h3>
+
+
+<div class="code">
+
+
+plt.scatter(
+
+<br>
+df["Sales"],
+
+<br>
+df["Profit"]
+
+<br>
+)
+
+
+<br>
+
+plt.show()
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Mini Project -->
+
+
+<h2 class="section-title">
+Mini Project
+</h2>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+SuperStore Sales ETL Pipeline
+</h2>
+
+
+
+<p>
+
+Students will build a complete end-to-end ETL pipeline
+using a real-world sales dataset.
+
+</p>
+
+
+
+<h3>
+Project Workflow
+</h3>
+
+
+<div style="
+text-align:center;
+font-size:18px;
+line-height:3;
+font-weight:bold;
+">
+
+
+<span class="badge">
+Sales CSV Dataset
+</span>
+
+
+<br>
+
+⬇
+
+
+<br>
+
+
+<span class="badge">
+Python Pandas Reading
+</span>
+
+
+<br>
+
+⬇
+
+
+<br>
+
+
+<span class="badge">
+Data Cleaning
+</span>
+
+
+<br>
+
+⬇
+
+
+<br>
+
+
+<span class="badge">
+Data Transformation
+</span>
+
+
+<br>
+
+⬇
+
+
+<br>
+
+
+<span class="badge">
+AWS S3 Upload
+</span>
+
+
+<br>
+
+⬇
+
+
+<br>
+
+
+<span class="badge">
+Visualization
+</span>
+
+
+<br>
+
+⬇
+
+
+<br>
+
+
+<span class="badge">
+Business Insights
+</span>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Student Tasks -->
+
+
+<div class="card">
+
+
+<h2>
+Student Activities
+</h2>
+
+
+<p>
+Students need to perform the following tasks:
+</p>
+
+
+<br>
+
+
+<ul>
+
+
+<li>
+Read SuperStore Sales CSV file.
+</li>
+
+
+<li>
+Analyze dataset structure.
+</li>
+
+
+<li>
+Identify missing values.
+</li>
+
+
+<li>
+Remove duplicate records.
+</li>
+
+
+<li>
+Create Profit column.
+</li>
+
+
+<li>
+Transform sales information.
+</li>
+
+
+<li>
+Upload processed dataset to AWS S3.
+</li>
+
+
+<li>
+Create business charts.
+</li>
+
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Visualization Tasks -->
+
+
+<div class="card">
+
+
+<h2>
+Required Visualizations
+</h2>
+
+
+
+<div class="grid">
+
+
+
+<div class="box-card">
+
+<h3>
+📈 Line Chart
+</h3>
+
+<p>
+Monthly sales growth analysis.
+</p>
+
+</div>
+
+
+
+
+<div class="box-card">
+
+<h3>
+📊 Bar Chart
+</h3>
+
+<p>
+Category-wise sales comparison.
+</p>
+
+</div>
+
+
+
+
+
+<div class="box-card">
+
+<h3>
+🥧 Pie Chart
+</h3>
+
+<p>
+Sales contribution percentage.
+</p>
+
+</div>
+
+
+
+
+
+<div class="box-card">
+
+<h3>
+📉 Histogram
+</h3>
+
+<p>
+Sales distribution analysis.
+</p>
+
+</div>
+
+
+
+
+
+<div class="box-card">
+
+<h3>
+🔵 Scatter Plot
+</h3>
+
+<p>
+Relationship between Sales and Profit.
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Business Questions -->
+
+
+<div class="card">
+
+
+<h2>
+Business Analysis Questions
+</h2>
+
+
+<p>
+After completing the pipeline, students should answer:
+</p>
+
+
+
+<br>
+
+
+<ul>
+
+
+<li>
+Which category has the highest sales?
+</li>
+
+
+<li>
+Which product generated maximum profit?
+</li>
+
+
+<li>
+What is the monthly sales trend?
+</li>
+
+
+<li>
+What are the Top 5 selling products?
+</li>
+
+
+<li>
+Which category needs improvement?
+</li>
+
+
+
+</ul>
+
+
+</div>
+
+<!-- Workshop Deliverables -->
+
+
+<h2 class="section-title">
+Workshop Materials & Deliverables
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+Students Will Receive
+</h2>
+
+
+<div class="grid">
+
+
+<div class="box-card">
+
+<h3>
+📂 Dataset
+</h3>
+
+<p>
+SuperStore Sales CSV Dataset for practical training.
+</p>
+
+</div>
+
+
+
+<div class="box-card">
+
+<h3>
+📒 Jupyter Notebook
+</h3>
+
+<p>
+Complete hands-on coding notebook with examples.
+</p>
+
+</div>
+
+
+
+<div class="box-card">
+
+<h3>
+📑 Workshop PPT
+</h3>
+
+<p>
+Complete ETL and Cloud Data Engineering presentation.
+</p>
+
+</div>
+
+
+
+
+<div class="box-card">
+
+<h3>
+🐍 Python Cheat Sheet
+</h3>
+
+<p>
+Python basics and data processing references.
+</p>
+
+</div>
+
+
+
+
+<div class="box-card">
+
+<h3>
+🐼 Pandas Cheat Sheet
+</h3>
+
+<p>
+Data cleaning and transformation quick guide.
+</p>
+
+</div>
+
+
+
+
+<div class="box-card">
+
+<h3>
+☁ AWS S3 Notes
+</h3>
+
+<p>
+Cloud storage concepts and practical steps.
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Learning Outcomes -->
+
+
+<h2 class="section-title">
+Learning Outcomes
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+After Completing This Workshop Students Can
+</h2>
+
+
+<ul>
+
+
+<li>
+Understand complete ETL workflow used in industries.
+</li>
+
+
+<li>
+Work with real-world datasets using Python Pandas.
+</li>
+
+
+<li>
+Clean, transform and prepare data for analytics.
+</li>
+
+
+<li>
+Create and manage AWS S3 cloud storage.
+</li>
+
+
+<li>
+Automate cloud data upload using Python.
+</li>
+
+
+<li>
+Create meaningful business visualizations.
+</li>
+
+
+<li>
+Build a beginner-level Data Engineering pipeline.
+</li>
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Career Benefits -->
+
+
+<h2 class="section-title">
+Career Benefits
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+Industry Skills Gained
+</h2>
+
+
+
+<span class="badge">
+Data Analyst
+</span>
+
+
+<span class="badge">
+Data Engineer
+</span>
+
+
+<span class="badge">
+Cloud Engineer
+</span>
+
+
+<span class="badge">
+Python Developer
+</span>
+
+
+<span class="badge">
+ETL Developer
+</span>
+
+
+
+<br><br>
+
+
+
+<ul>
+
+
+<li>
+Understand real-world data engineering workflow.
+</li>
+
+
+<li>
+Learn tools used by modern data teams.
+</li>
+
+
+<li>
+Improve project portfolio with cloud-based ETL project.
+</li>
+
+
+<li>
+Gain practical exposure beyond classroom learning.
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Why Choose -->
+
+
+<h2 class="section-title">
+Why This Workshop?
+</h2>
+
+
+
+
+<div class="card">
+
+
+<ul>
+
+
+<li>
+✔ Practical industry-oriented learning.
+</li>
+
+
+<li>
+✔ Real-world dataset implementation.
+</li>
+
+
+<li>
+✔ Cloud-based ETL pipeline exposure.
+</li>
+
+
+<li>
+✔ Beginner friendly approach.
+</li>
+
+
+<li>
+✔ Project-based skill development.
+</li>
+
+
+<li>
+✔ Career-focused technical training.
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Contact -->
+
+
+<h2 class="section-title">
+Contact Details
+</h2>
+
+
+
+<div class="card">
+
+
+<h2>
+Workshop Coordination
+</h2>
+
+
+<p>
+
+
+<strong>
+For College Training Programs:
+</strong>
+
+</p>
+
+
+<br>
+
+
+<p>
+
+📧 Email: renukadeviananthan1407@gmail.com
+
+<br><br>
+
+🌐 Portfolio: rkd-engineer.in
+<br><br>
+
+📱 Contact: +91 9360783826
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+<footer>
+
+
+<h2>
+ETL | Cloud | Data Engineering | Analytics
+</h2>
+
+
+<br>
+
+
+<p>
+Empowering Students with Industry-Relevant Technology Skills
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>
+</body>
+
+</html>
